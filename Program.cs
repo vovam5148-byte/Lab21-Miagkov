@@ -4,17 +4,33 @@ class Program
 {
     static void Main()
     {
-        List<string> movies = new List<string>
+        List<string> products = new List<string>
         {
-            "Интерстеллар",
-            "Начало",
-            "Матрица"
+            "Хлеб",
+            "Молоко",
+            "Сыр"
         };
 
-        movies.Add("Остров проклятых");
-        movies.Add("Престиж");
+        Console.WriteLine("Исходный список:");
+        Console.WriteLine(string.Join(", ", products));
 
-        Console.WriteLine($"Количество фильмов: {movies.Count}");
-        Console.WriteLine(string.Join(", ", movies));
+        products.Add("Яблоки");
+        products.Insert(1, "Бананы");
+
+        if (products.Contains("Молоко"))
+        {
+            Console.WriteLine("Молоко есть в списке");
+        }
+
+        if (products.Contains("Сыр"))
+        {
+            products.Remove("Сыр");
+        }
+
+        products.Sort();
+
+        Console.WriteLine("Итоговый список:");
+        Console.WriteLine(string.Join(", ", products));
+        Console.WriteLine($"Количество товаров: {products.Count}");
     }
 }
